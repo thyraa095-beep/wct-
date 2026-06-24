@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Brew Haven • Coffee</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-zinc-100 dark:bg-zinc-950 text-gray-900 dark:text-gray-100 min-h-screen">
+
+    <div class="pt-4 pb-32">
+<!-- Header -->
+<div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-5 pb-6 rounded-b-3xl">
+    <div class="flex items-center justify-between gap-4">
+        
+        <!-- Left: Hamburger -->
+        <button class="text-white text-3xl leading-none p-2 hover:bg-white/20 rounded-2xl transition">≡</button>
+
+        <!-- Center: Search Bar -->
+        <div class="flex-1 max-w-lg mx-auto relative">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search your favorite drink..." 
+                class="w-full bg-white/20 text-white placeholder:text-white/70 rounded-3xl py-4 px-6 pl-14 focus:outline-none text-base shadow-inner">
+            <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-white/70 text-lg"></i>
+        </div>
+
+        <!-- Right: Theme Toggle -->
+        <button onclick="toggleDarkMode()" id="themeToggle" 
+                class="text-white text-2xl w-11 h-11 flex items-center justify-center rounded-2xl hover:bg-white/20 transition">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+</div>
+
+        <!-- Home Content -->
+        <div id="homeContent" class="px-5 pt-6">
+            <h1 class="text-3xl font-bold mb-2">Good morning, Customer👋</h1>
+            <p class="text-gray-500 dark:text-gray-400 mb-6">What would you like to drink today?</p>
+            <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Coffee Classics</h2>
+            <div class="grid grid-cols-2 gap-4" id="coffeeGrid"></div>
+        </div>
+
+        <!-- Menu Content -->
+        <div id="menuContent" class="hidden px-5 pt-6">
+            <h1 class="text-3xl font-bold mb-6">Full Menu</h1>
+            <div class="grid grid-cols-2 gap-4" id="menuGrid"></div>
+        </div>
+
+        <!-- Orders Content -->
+        <div id="ordersContent" class="hidden px-5 pt-6">
+            <h1 class="text-3xl font-bold mb-6">Your Orders</h1>
+            <div id="ordersList" class="space-y-4"></div>
+            <div id="emptyOrders" class="text-center py-16 text-gray-400 dark:text-gray-500 hidden">
+                <i class="fa-solid fa-receipt text-7xl mb-4 opacity-50"></i>
+                <p class="text-lg">No orders yet</p>
+                <p class="text-sm mt-1">Your orders will appear here</p>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div id="profileContent" class="hidden px-5 pt-6">
+            <h1 class="text-3xl font-bold mb-6">Profile</h1>
+            <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 text-center">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-400 to-teal-500 rounded-3xl flex items-center justify-center text-5xl mb-6">👤</div>
+                <h2 class="text-2xl font-semibold">Thea Ra</h2>
+                <p class="text-emerald-600 dark:text-emerald-400">Premium Member</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Map -->
+    <div id="mapSection" class="px-5 pb-6 hidden">
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-3">Find Us</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.765223171826!2d104.88816141080103!3d11.568681244033305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109519fe4077d69%3A0x20138e822e434660!2sRoyal%20University%20of%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1782199598226!5m2!1sen!2skh"
+            width="100%" height="170" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer id="mainFooter" class="bg-black text-white py-8 px-5 hidden">
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="#" class="text-3xl hover:text-emerald-400 transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-3xl hover:text-emerald-400 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-3xl hover:text-emerald-400 transition"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="text-3xl hover:text-emerald-400 transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm mb-8 text-gray-300">
+            <a href="#" class="hover:text-white transition">Home</a>
+            <a href="#" class="hover:text-white transition">Menu</a>
+            <a href="#" class="hover:text-white transition">About</a>
+            <a href="#" class="hover:text-white transition">Contact</a>
+            <a href="#" class="hover:text-white transition">Our Story</a>
+        </div>
+        <div class="text-center text-xs text-gray-500">
+            © 2025 Brew Haven • All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-gray-200 dark:border-zinc-800 py-3 z-50 shadow-2xl">
+        <div class="flex justify-around text-gray-600 dark:text-gray-400">
+            <button onclick="switchTab(0)" class="flex flex-col items-center nav-active" id="navHome">
+                <i class="fa-solid fa-house text-2xl"></i>
+                <span class="text-xs mt-1">Home</span>
+            </button>
+            <button onclick="switchTab(1)" class="flex flex-col items-center" id="navMenu">
+                <i class="fa-solid fa-mug-hot text-2xl"></i>
+                <span class="text-xs mt-1">Menu</span>
+            </button>
+            <button onclick="switchTab(2)" class="flex flex-col items-center" id="navOrders">
+                <i class="fa-solid fa-receipt text-2xl"></i>
+                <span class="text-xs mt-1">Orders</span>
+            </button>
+            <button onclick="switchTab(3)" class="flex flex-col items-center" id="navProfile">
+                <i class="fa-solid fa-user text-2xl"></i>
+                <span class="text-xs mt-1">Me</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-end z-[100]">
+        <div class="modal bg-white dark:bg-zinc-900 w-full rounded-t-3xl max-h-[88vh] overflow-hidden">
+            <div class="p-6">
+                <button onclick="closeModal()" class="float-right text-4xl text-gray-300 dark:text-gray-600 leading-none">&times;</button>
+                <div id="modalImage" class="h-64 rounded-3xl flex items-center justify-center mb-8 text-8xl"></div>
+
+                <h2 id="modalName" class="text-3xl font-bold"></h2>
+                <p id="modalPrice" class="text-emerald-600 dark:text-emerald-400 text-3xl font-bold mt-1"></p>
+
+                <div class="my-8 border-t border-gray-100 dark:border-zinc-700 pt-6">
+                    <h3 class="font-semibold mb-3">Description</h3>
+                    <p id="modalDesc" class="text-gray-600 dark:text-gray-400 leading-relaxed"></p>
+                </div>
+
+                <button onclick="addToOrder()" 
+                        class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-5 rounded-3xl text-lg font-semibold shadow-lg active:scale-95 transition">
+                    Add to Order • $<span id="modalPriceBtn"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        tailwind.config = { darkMode: 'class' };
+
+        const drinks = [
+            { name: "Espresso", price: "3.50", emoji: "☕", color: "from-amber-900 to-amber-800", desc: "Strong and bold single shot of espresso." },
+            { name: "Americano", price: "4.00", emoji: "☕", color: "from-amber-800 to-amber-900", desc: "Espresso with hot water for a smooth finish." },
+            { name: "Latte", price: "3.50", emoji: "🥛", color: "from-emerald-100 to-amber-100", desc: "Espresso with steamed milk and light foam." },
+            { name: "Cappuccino", price: "4.00", emoji: "☕", color: "from-amber-200 to-emerald-200", desc: "Espresso with equal foam and steamed milk." },
+            { name: "Mocha", price: "4.50", emoji: "🍫", color: "from-amber-700 to-rose-600", desc: "Espresso with steamed milk and rich chocolate." },
+            { name: "Flat White", price: "4.20", emoji: "☕", color: "from-amber-800 to-amber-900", desc: "Espresso with velvety microfoam." },
+            { name: "Macchiato", price: "3.80", emoji: "☕", color: "from-amber-900 to-amber-700", desc: "Espresso marked with a small amount of foam." },
+            { name: "Cold Brew", price: "4.80", emoji: "🧊", color: "from-blue-700 to-cyan-600", desc: "Smooth and refreshing cold brewed coffee." }
+        ];
+
+        let cart = [];
+        let isDarkMode = false;
+
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeToggle').innerHTML = `<i class="fa-solid fa-sun"></i>`;
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeToggle').innerHTML = `<i class="fa-solid fa-moon"></i>`;
+            }
+        }
+
+        function renderDrinks(containerId, filteredDrinks = drinks) {
+            const grid = document.getElementById(containerId);
+            grid.innerHTML = '';
+            filteredDrinks.forEach(drink => {
+                const card = document.createElement('div');
+                card.className = `coffee-card bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-sm cursor-pointer border border-gray-100 dark:border-zinc-800`;
+                card.innerHTML = `
+                    <div class="h-36 bg-gradient-to-br ${drink.color} rounded-3xl flex items-center justify-center mb-5 text-7xl shadow-inner">
+                        ${drink.emoji}
+                    </div>
+                    <h3 class="font-semibold text-xl">${drink.name}</h3>
+                    <p class="text-emerald-600 dark:text-emerald-400 font-bold text-2xl mt-1">$${drink.price}</p>
+                `;
+                card.onclick = () => showModal(drink);
+                grid.appendChild(card);
+            });
+        }
+
+        function showModal(drink) {
+            document.getElementById('modalName').textContent = drink.name;
+            document.getElementById('modalPrice').textContent = `$${drink.price}`;
+            document.getElementById('modalPriceBtn').textContent = drink.price;
+            document.getElementById('modalDesc').textContent = drink.desc;
+            document.getElementById('modalImage').innerHTML = `<span>${drink.emoji}</span>`;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function addToOrder() {
+            const name = document.getElementById('modalName').textContent;
+            const price = document.getElementById('modalPriceBtn').textContent;
+            cart.push({ name, price });
+            alert(`✅ ${name} added to your order!`);
+            closeModal();
+            renderOrders();
+        }
+
+        function renderOrders() {
+            const list = document.getElementById('ordersList');
+            list.innerHTML = '';
+            if (cart.length === 0) {
+                document.getElementById('emptyOrders').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('emptyOrders').classList.add('hidden');
+
+            cart.forEach((item, index) => {
+                const orderItem = document.createElement('div');
+                orderItem.className = "bg-white dark:bg-zinc-900 rounded-3xl p-6 shadow-sm flex justify-between items-center border border-gray-100 dark:border-zinc-800";
+                orderItem.innerHTML = `
+                    <div>
+                        <p class="font-semibold text-lg">${item.name}</p>
+                        <p class="text-emerald-600 dark:text-emerald-400 font-bold">$${item.price}</p>
+                    </div>
+                    <button onclick="removeOrder(${index})" class="text-red-500 hover:text-red-600 px-4 py-2">Remove</button>
+                `;
+                list.appendChild(orderItem);
+            });
+        }
+
+        function removeOrder(index) {
+            cart.splice(index, 1);
+            renderOrders();
+        }
+
+        function switchTab(tab) {
+            document.getElementById('homeContent').classList.add('hidden');
+            document.getElementById('menuContent').classList.add('hidden');
+            document.getElementById('ordersContent').classList.add('hidden');
+            document.getElementById('profileContent').classList.add('hidden');
+            document.getElementById('mapSection').classList.add('hidden');
+            document.getElementById('mainFooter').classList.add('hidden');
+
+            if (tab === 0) {
+                document.getElementById('homeContent').classList.remove('hidden');
+                document.getElementById('mapSection').classList.remove('hidden');
+                document.getElementById('mainFooter').classList.remove('hidden');
+            } else if (tab === 1) {
+                document.getElementById('menuContent').classList.remove('hidden');
+            } else if (tab === 2) {
+                document.getElementById('ordersContent').classList.remove('hidden');
+                renderOrders();
+            } else if (tab === 3) {
+                document.getElementById('profileContent').classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.flex.justify-around button').forEach((btn, i) => {
+                if (i === tab) btn.classList.add('nav-active');
+                else btn.classList.remove('nav-active');
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = drinks.filter(d => d.name.toLowerCase().includes(term));
+            renderDrinks('coffeeGrid', filtered);
+            renderDrinks('menuGrid', filtered);
+        });
+
+        // Initialize
+        renderDrinks('coffeeGrid');
+        renderDrinks('menuGrid');
+        switchTab(0);
+    </script>
+</body>
+</html>
